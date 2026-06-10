@@ -9,7 +9,9 @@ The vision is to put people living with rare diseases or complex conditions at t
 The JARDIN Joint Action, co-funded by the European Union, is part of a commitment to improve the lives of people, to make the so-called ‘patient journey’ a little easier and more accessible. Therefore, JARDIN’s mission is to improve accessibility to European Reference Networks by integrating them into National Healthcare Systems, and to make a real impact.
 
 If you want to contribute to this repository please follow the following guidelines:
+
 -> Provide tests for Pull Requests. Also if using AI-generated pull requests!
+
 -> Make issues as clear as possible. Provide an example if possible.
 
 Co-Funded by EU4Health under grant number: 101129863
