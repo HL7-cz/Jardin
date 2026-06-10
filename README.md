@@ -14,6 +14,8 @@ If you want to contribute to this repository please follow the following guideli
 
 -> Make issues as clear as possible. Provide an example if possible.
 
+The JARDIN project has a weekly meeting in place where we will consider all input.
+
 Co-Funded by EU4Health under grant number: 101129863
 
 “Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or European Health and Digital Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.”
