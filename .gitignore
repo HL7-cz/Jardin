@@ -1,0 +1,9 @@
+/temp
+/output
+/fsh-generated
+/input-cache
+/template
+/_build.sh
+/_build.bat
+.index.db
+.index.json

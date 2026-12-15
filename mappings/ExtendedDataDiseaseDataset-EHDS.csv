@@ -1,0 +1,96 @@
+source_element,source_excel_row,source_path,source_cardinality,target_path,representation,notes
+Ex.0,2,consent,1..1,consent,Retained dataset element,
+Ex.0.1.,3,consent.dataReuse,1..1,consent.dataReuse,Retained dataset element,
+Ex.1,4,patientIdentification,1..1,header.subject,EHDS equivalent,
+Ex.1.1.,5,patientIdentification.identifier,1..*,header.subject.identifier,EHDS equivalent,
+Ex.2,6,administrativeInformation,1..1,header.subject,EHDS equivalent,
+Ex.2.1,7,administrativeInformation.foetalStatus,1..1,header.subject.foetalStatus,EHDS equivalent,
+Ex.3,8,personalInformation,0..1,header.subject,EHDS equivalent,
+Ex.3.1,9,personalInformation.birthSurname,1..1,header.subject.name.birthSurname,EHDS equivalent,"Optional on the shared subject name, required by the born-branch invariant when foetalStatus is No."
+Ex.3.2,10,personalInformation.currentSurname,0..1,header.subject.name.family,EHDS equivalent,Uses EHDS family; its 0..* cardinality is inherited unchanged.
+Ex.3.3,11,personalInformation.firstName,0..*,header.subject.name.given,EHDS equivalent,Uses EHDS given; cardinality 0..* is inherited unchanged.
+Ex.3.4,12,personalInformation.dateOfBirth,0..1,header.subject.dateOfBirth,EHDS equivalent,EHDS dateTime accepts the source date precision. Secondary-use annotation retained.
+Ex.3.5,13,personalInformation.sexAtBirth,1..1,header.subject.sexAtBirth,EHDS equivalent,Retained separately; administrativeGender is not an equivalent.
+Ex.3.6,14,personalInformation.countryOfBirth,0..1,header.subject.countryOfBirth,EHDS equivalent,Explicit birth country retained: EHDS residence address is not a birthplace.
+Ex.3.7,15,personalInformation.cityOfBirth,0..1,header.subject.cityOfBirth,EHDS equivalent,Explicit birth city retained; country need not be known.
+Ex.4,16,demographicInformation,1..1,header.subject.address,EHDS equivalent,
+Ex.4.1,17,demographicInformation.countryOfResidence,1..1,header.subject.address.country,EHDS equivalent,
+Ex.4.2,18,demographicInformation.cityOfResidence,1..1,header.subject.address.city,EHDS equivalent,
+Ex.5,19,rdDiagnosis,0..*,rdDiagnosis,EHDS-based specialised model,
+Ex.5.1,20,rdDiagnosis.diseaseCode,1..1,rdDiagnosis.code,EHDS equivalent,
+Ex.5.2,21,rdDiagnosis.diseaseName,1..1,rdDiagnosis.diseaseName,Retained dataset element,Retained independently so source diseaseCode.text and diseaseName are both preserved even when their strings differ.
+Ex.5.3,22,rdDiagnosis.diagnosisAssertionStatus,0..1,rdDiagnosis.diagnosisAssertionStatus,Retained dataset element,
+Ex.5.4,23,rdDiagnosis.methodForDiagnosisConfirmation,0..*,rdDiagnosis.methodForDiagnosisConfirmation,Retained dataset element,
+Ex.5.5,24,rdDiagnosis.causativeGene,0..*,rdDiagnosis.geneticInformation.geneFinding.gene,EHDS equivalent,"Repeat geneFinding for each gene, as in ExtendedRareDiseaseDatasetRevised."
+Ex.5.6,25,rdDiagnosis.geneVariant,0..*,rdDiagnosis.geneticInformation.unassignedVariant.hgvs,EHDS equivalent,"When the gene association is known, use geneticInformation.geneFinding.variant.hgvs. Otherwise retain the source variant in unassignedVariant; never pair genes and variants by list position. Multiple HGVS representations of one variant share its allelicState."
+Ex.5.7,26,rdDiagnosis.chromosomalAnomaly,0..*,rdDiagnosis.geneticInformation.chromosomalAnomaly.result.valueCodeableConcept,EHDS equivalent,"Independent chromosomal finding represented by an EHDS observation, alongside grouped gene findings."
+Ex.6,27,diseaseHistory,1..1,diseaseHistory,Retained dataset element,
+Ex.6.1,28,diseaseHistory.ageAtDiagnosis,1..1,diseaseHistory.ageAtDiagnosis,Retained dataset element,
+Ex.6.2,29,diseaseHistory.dateOfDiagnosis,1..1,diseaseHistory.dateOfDiagnosis,Retained dataset element,"Retained separately; EHDS header.date is authoring/issuance, not necessarily diagnosis date."
+Ex.6.3,30,diseaseHistory.ageAtFirstClinicalManifestations,1..1,diseaseHistory.ageAtFirstClinicalManifestations,Retained dataset element,
+Ex.6.4,31,diseaseHistory.dateOfFirstClinicalManifestations,1..1,diseaseHistory.dateOfFirstClinicalManifestations,Retained dataset element,Retained separately; EHDS onsetDate is not necessarily the date first noticed.
+Ex.6.5,32,diseaseHistory.heredity,0..1,diseaseHistory.heredity,Retained dataset element,
+Ex.6.6,33,diseaseHistory.clinicalManifestations,1..1,diseaseHistory.clinicalManifestations.code,EHDS equivalent,
+Ex.6.7,34,diseaseHistory.investigationResults,0..1,diseaseHistory.investigationResults[x],EHDS equivalent,
+Ex.6.8,35,diseaseHistory.disabilities,0..1,diseaseHistory.disabilities.result.valueCodeableConcept,EHDS equivalent,
+Ex.7,36,antenatalPerinatalInformation,0..1,antenatalPerinatalInformation,Retained dataset element,
+Ex.7.1,37,antenatalPerinatalInformation.anomalyDetectedAntenatally,0..1,antenatalPerinatalInformation.anomalyDetectedAntenatally.result.valueCodeableConcept,EHDS equivalent,
+Ex.7.2,38,antenatalPerinatalInformation.medicallyAssistedProcreation,0..1,antenatalPerinatalInformation.medicallyAssistedProcreation.result.valueCodeableConcept,EHDS equivalent,
+Ex.7.3,39,antenatalPerinatalInformation.gestationalAgeAtBirth,0..1,antenatalPerinatalInformation.gestationalAgeAtBirth.result.valueQuantity,EHDS equivalent,
+Ex.7.4,40,antenatalPerinatalInformation.weightAtBirth,0..1,antenatalPerinatalInformation.weightAtBirth.result.valueQuantity,EHDS equivalent,
+Ex.7.5,41,antenatalPerinatalInformation.heightAtBirth,0..1,antenatalPerinatalInformation.heightAtBirth.result.valueQuantity,EHDS equivalent,
+Ex.7.6,42,antenatalPerinatalInformation.headCircumferenceAtBirth,0..1,antenatalPerinatalInformation.headCircumferenceAtBirth.result.valueQuantity,EHDS equivalent,
+Ex.7.7,43,antenatalPerinatalInformation.multiplePregnancy,0..1,antenatalPerinatalInformation.multiplePregnancy.result.valueCodeableConcept,EHDS equivalent,
+Ex.7.8,44,antenatalPerinatalInformation.foetopathologyExamination,0..1,antenatalPerinatalInformation.foetopathologyExamination.result.valueCodeableConcept,EHDS equivalent,
+Ex.8,45,familyAntecedents,1..1,familyAntecedents,Retained dataset element,
+Ex.8.1,46,familyAntecedents.affectedMember,1..1,familyAntecedents.affectedMember,Retained dataset element,
+Ex.8.2,47,familyAntecedents.relationshipWithTheAffectedMember,1..1,familyAntecedents.relationshipWithTheAffectedMember,Retained dataset element,
+Ex.8.3,48,familyAntecedents.consanguinity,1..1,familyAntecedents.consanguinity,Retained dataset element,
+Ex.8.4,49,familyAntecedents.otherFamilialAntecedentsIndicator,1..1,familyAntecedents.otherFamilialAntecedentsIndicator,Retained dataset element,
+Ex.8.5,50,familyAntecedents.otherFamilialAntecedentsDetails,0..*,familyAntecedents.otherFamilialAntecedentsDetails.code,EHDS equivalent,
+Ex.9,51,vitalStatus,1..1,deathInformation,Retained dataset element,Death documents and cause remain here; status is represented on header.subject.
+Ex.9.1,52,vitalStatus.vitalStatus,1..1,header.subject.deceased[x],EHDS equivalent,"alive -> deceasedBoolean=false; deceased -> deceasedBoolean=true (or actual date of death); lost-to-follow-up -> header.subject.lostToFollowUp=true, without inferring deceased. The inherited deceased cardinality remains unchanged."
+Ex.9.2,53,vitalStatus.linkToDeathCertificate,0..1,deathInformation.linkToDeathCertificate[x],EHDS equivalent,
+Ex.9.3,54,vitalStatus.causeOfDeath,0..1,deathInformation.causeOfDeath.code,EHDS equivalent,
+Ex.10,55,treatments,0..*,treatments,EHDS-based specialised model,
+Ex.10.1,56,treatments.medicinalTreatmentProduct,1..1,treatments.medication.classification,EHDS equivalent,Source binding is ATC; maps to medication.classification. Product identifiers are available separately in EHDS.
+Ex.10.2,57,treatments.posology,1..1,treatments.dosageInstructions.sourceDosage,EHDS equivalent,Full source Dosage retained. Populate EHDS dosage fields for exact equivalents; preserve all unsupported attributes.
+Ex.10.3,58,treatments.interventions,0..1,treatments.interventions.code,EHDS equivalent,
+Ex.11,59,carePathway,1..1,carePathway,Retained dataset element,
+Ex.11.1,60,carePathway.patientReferredBy,0..1,carePathway.referringProfessional.identifier,EHDS equivalent,
+Ex.11.2,61,carePathway.dateOfReferral,0..1,carePathway.dateOfReferral,Retained dataset element,
+Ex.11.3,62,carePathway.dateOfInclusionInTheRDCentre,0..1,carePathway.dateOfInclusionInTheRDCentre,Retained dataset element,
+Ex.11.4,63,carePathway.namesOfTreatingPhysicians,1..1,carePathway.namesOfTreatingPhysicians.sourceReference,EHDS equivalent,Original Practitioner reference is preserved in sourceReference; populate EHDS name/identifier when available.
+Ex.11.5,64,carePathway.rareDiseaseCentre,1..1,carePathway.rareDiseaseCentre.sourceReference,EHDS equivalent,Original Organization reference is preserved in sourceReference; populate EHDS organisation details when available.
+Ex.11.6,65,carePathway.clinicalService,0..1,carePathway.clinicalService,Retained dataset element,
+Ex.11.7,66,carePathway.rdCentrePartOfErn,0..1,carePathway.rdCentrePartOfErn,Retained dataset element,
+Ex.11.8,67,carePathway.ernName,0..1,carePathway.ernName,Retained dataset element,
+Ex.11.9,68,carePathway.patientUploadedToErnRegistry,0..1,carePathway.patientUploadedToErnRegistry,Retained dataset element,
+Ex.12,69,careActivities,0..*,careActivities,EHDS-based specialised model,
+Ex.12.1,70,careActivities.contextOfRdCare,0..1,careActivities.contextOfRdCare,Retained dataset element,Retained separately; RD consultation/MDT/CPMS context is not identical to encounter class.
+Ex.12.2,71,careActivities.dateOfPerformedRdCare,1..1,careActivities.period.start,EHDS equivalent,"Clinical date maps to encounter period.start, not the resource authoring date."
+Ex.12.3,72,careActivities.objectivesOfRdCare,0..1,careActivities.objectivesOfRdCare,Retained dataset element,Retained separately; care objectives are not identical to encounter reason.
+Ex.12.4,73,careActivities.occupationOfTheHealthcareProfessional,0..1,careActivities.provider.professionalRole.role,EHDS equivalent,
+Ex.12.5,74,careActivities.identityOfProvider,0..1,careActivities.provider.identifier,EHDS equivalent,
+Ex.12.6,75,careActivities.rdCentre,0..1,careActivities.serviceProvider.sourceReference,EHDS equivalent,Original Organization reference is preserved in serviceProvider.sourceReference.
+Ex.13,76,research,1..1,research,Retained dataset element,
+Ex.13.1,77,research.patientInvolvedInResearchProtocol,0..1,research.patientInvolvedInResearchProtocol,Retained dataset element,
+Ex.13.2,78,research.agreementToBeContactedForProtocol,1..1,research.agreementToBeContactedForProtocol,Retained dataset element,
+Ex.13.3,79,research.previousBiosampleForResearch,0..1,research.previousBiosampleForResearch,Retained dataset element,
+Ex.13.4,80,research.previousBiosampleForMolecularDiagnosis,0..1,research.previousBiosampleForMolecularDiagnosis,Retained dataset element,
+Ex.14,81,usefulInformation,0..1,usefulInformation,Retained dataset element,
+Ex.14.1,82,usefulInformation.diseaseInformationAndGuidelines,0..1,usefulInformation.diseaseInformationAndGuidelines,Retained dataset element,
+Ex.14.2,83,usefulInformation.mainAlertMessages,0..1,usefulInformation.mainAlertMessages[x],EHDS equivalent,
+Ex.14.3,84,usefulInformation.advancedDirectives,0..1,usefulInformation.advancedDirectives[x],EHDS equivalent,
+Ex.15,85,foetalDataElements,0..1,foetalDataElements,Retained dataset element,
+Ex.15.1,86,foetalDataElements.motherPatronymicName,1..1,foetalDataElements.mother.name.birthSurname,EHDS equivalent,
+Ex.15.2,87,foetalDataElements.motherCommonSurname,0..1,foetalDataElements.mother.name.family,EHDS equivalent,
+Ex.15.3,88,foetalDataElements.motherFirstName,0..1,foetalDataElements.mother.name.given,EHDS equivalent,
+Ex.15.4,89,foetalDataElements.motherIdNumber,1..1,foetalDataElements.mother.identifier,EHDS equivalent,"Mother has her own EHDS related-person identifiers, never substituted for subject identifiers."
+Ex.15.5,90,foetalDataElements.startDateOfPregnancy,1..1,foetalDataElements.pregnancy.startDate,EHDS equivalent,"Added to maternal EHDSPregnancyHistory, which contains endDate but no start date."
+Ex.15.6,91,foetalDataElements.multiplePregnancy,1..1,foetalDataElements.pregnancy.multiplePregnancy,EHDS equivalent,
+Ex.15.7,92,foetalDataElements.foetalSex,1..1,foetalDataElements.sex,EHDS equivalent,
+Ex.15.8,93,foetalDataElements.foetusFirstName,0..1,header.subject.name.given,EHDS equivalent,"Uses the foetal subject EHDS given, without requiring a birth surname."
+Ex.15.9,94,foetalDataElements.foetalId,0..1,foetalDataElements.localIdentifier,EHDS equivalent,
+Ex.15.10,95,foetalDataElements.countryOfResidence,1..1,foetalDataElements.mother.address.country,EHDS equivalent,
+Ex.15.11,96,foetalDataElements.cityOfResidence,1..1,foetalDataElements.mother.address.city,EHDS equivalent,
