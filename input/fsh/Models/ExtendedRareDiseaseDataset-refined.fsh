@@ -179,9 +179,9 @@ Description: "Revised logical information model derived from the Extended DataSe
 * antenatalPerinatalInformation.headCircumferenceAtBirth 0..1 Quantity "Head circumference at birth" "Neonatal occipitofrontal circumference"
 
 // Ex.7.7 | Excel row 43 | Multiple pregnancy
-* antenatalPerinatalInformation.multipleBirth[x] 0..1 boolean or integer "Multiple birth" "Indicates whether the patient was part of a multiple birth (boolean), or specifies the actual birth order (integer)."
-* antenatalPerinatalInformation.multipleBirth[x] ^comment = "The integer value represents actual birth order, not the prenatal ordinal designation. Unknown or not asked may be represented using the standard data-absent-reason extension in a FHIR implementation."
-* antenatalPerinatalInformation.multipleBirth[x] obeys rd-multiple-birth-revised
+* antenatalPerinatalInformation.multiplePregnancy[x] 0..1 boolean or integer "Multiple birth" "Indicates whether the patient was part of a multiple birth (boolean), or specifies the actual birth order (integer)."
+* antenatalPerinatalInformation.multiplePregnancy[x] ^comment = "The integer value represents actual birth order, not the prenatal ordinal designation. Unknown or not asked may be represented using the standard data-absent-reason extension in a FHIR implementation."
+* antenatalPerinatalInformation.multiplePregnancy[x] obeys rd-multiple-birth-revised
 
 // Ex.7.8 | Excel row 44 | Foetopathology Examination
 * antenatalPerinatalInformation.foetopathologyExamination 0..1 CodeableConcept "Foetopathology Examination" "Indicate whether a foetal pathological examination (post-termination or stillbirth) was performed."

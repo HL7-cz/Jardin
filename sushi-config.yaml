@@ -20,8 +20,8 @@ publisher:
 # package id and the value is the version (or dev/current). For advanced
 # use cases, the value can be an object with keys for id, uri, and version.
 #
-dependencies:
-  ehds.europa.eu.model: current
+# dependencies:
+  # ehds.europa.eu.model: current
     # id: model
     # uri: https://data.health.europa.eu/eehrxf/logical-model/ImplementationGuide/ehds.europa.eu.model
     # version: 0.3.0

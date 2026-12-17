@@ -2,7 +2,6 @@
 
 * [RD Extended Data Set Model](StructureDefinition-ExtendedRareDiseaseDataset.html)
 * [RD Extended Data Set Refined Model](StructureDefinition-ExtendedRareDiseaseDatasetRevised.html)
-* [RD Extended Data Set Model EHDS](StructureDefinition-ExtendedDataDiseaseDatasetEHDS.html)
 
 #### Conceptual view
 
