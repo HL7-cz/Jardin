@@ -12,6 +12,7 @@
 {% endif %}
 <html xml:lang="{{include.lang | escape}}" xmlns="http://www.w3.org/1999/xhtml" lang="{{include.lang | escape}}" dir="{{dir | escape}}">
   <head>
+    {% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
     <title>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
 
@@ -128,7 +129,7 @@
 {% if shownav == 'y' %}
           <span style="float: var(--ig-right);">
 {% if site.data.pages[localPage].previous %}
-            <a href="{{site.data.pages[localPage].previous | escape}}">{{site.data.stringsBase[include.lang]['PrevPage'] | escape_once}}</a> | 
+            <a href="{{site.data.pages[localPage].previous | escape}}">{{site.data.stringsBase[include.lang]['PrevPage'] | escape_once}}</a> |
 {% endif %}
             <a href="#bottom">{{site.data.stringsBase[include.lang]['PageBottom'] | escape_once}}</a>
 {% if site.data.pages[localPage].next %}
