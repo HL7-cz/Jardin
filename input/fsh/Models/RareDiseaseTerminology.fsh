@@ -325,3 +325,26 @@ Description: "Healthcare occupation. Draft binding for the rare disease dataset.
 * ^experimental = false
 * include codes from system http://snomed.info/sct where concept is-a #223366009
 * include codes from valueset RDOccupationCategoryVS
+
+Alias: $ActReason = http://terminology.hl7.org/CodeSystem/v3-ActReason
+ValueSet: RDPurposeOfUseVS
+Id: RDPurposeOfUse
+Title: "Consent purpose of use"
+Description: "Consent purpose of use. Draft binding for the rare disease dataset."
+* ^status = #draft
+* ^experimental = false
+
+* $ActReason#HRESCH //"healthcare research"
+* $ActReason#DSRCH // "disease specific healthcare research"
+* $ActReason#POARCH //"population origins or ancestry healthcare research"
+* $ActReason#POPHLTH // "population health"
+* $ActReason#PUBHLTH // "public health"
+
+ValueSet: RDProceduresVS
+Id: RDProceduresVS
+Title: "Procedures performed on undiagnosed RD patients"
+Description: "How the undiagnosed case is defined. Draft binding for the rare disease dataset."
+* ^status = #draft
+* ^experimental = false
+* include codes from system http://snomed.info/sct where concept is-a #363778006 "Phenotype determination (procedure)"
+* include codes from system http://snomed.info/sct where concept is-a #363779003 "Genotype determination (procedure)"

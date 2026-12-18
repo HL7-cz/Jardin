@@ -7,14 +7,23 @@
 # Reference to experimental CodeSystem
 Reference to experimental CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
 
-
 # Fragment not added on purpose
 The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
 An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide
+The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
 
 # Canonical URIs identify this guide's resources; OID-based interoperability is outside its scope.
 %could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)%
 %should have an OID assigned to cater for possible use with OID based terminology systems%
 
+# Ignore limitation on expansion of large value statements
+%Unable to expand included value set 'http://hl7.org/fhir/ValueSet/encounter-reason':%
+%The length of entity "[xml]" is "100 001" that exceeds the "100 000" limit set by%
+%The value set expansion is too large, and only a subset has been displayed%
+%The XML can't be checked for what a browser would run if it opened it: JAXP00010003:%
+
 # Ignore multiple types subject to bindings.
 %has a binding, and has multiple types subject to bindings%
+
+# Ignore experimental flag on value set 'http://hl7.org/fhir/ValueSet/country'
+%binds to the value set 'http://hl7.org/fhir/ValueSet/country' which is experimental, but this structure is not labeled as experimental%

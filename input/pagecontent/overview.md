@@ -1,7 +1,8 @@
 ### Information Models
 
-* [RD Extended Data Set Model](StructureDefinition-ExtendedRareDiseaseDataset.html)
-* [RD Extended Data Set Refined Model](StructureDefinition-ExtendedRareDiseaseDatasetRevised.html)
+* [RD Common Data Set Model](StructureDefinition-CommonRareDiseaseDataset.html)
+* [RD Extended Data Set Model - original](StructureDefinition-ExtendedRareDiseaseDataset.html)
+* [RD Extended Data Set Model - re-modelled](StructureDefinition-ExtendedRareDiseaseDatasetRevised.html)
 
 #### Conceptual view
 
