@@ -36,7 +36,7 @@ Description: "Logical information model derived from the Extended DataSet worksh
 * personalInformation 0..1 Base "Personal Information" "Personal Information"
 
 // Ex.3.1 | Excel row 9 | Birth Surname
-* personalInformation.birthSurname 1..1 string "Legal surname at birth." "Legal surname at birth."
+* personalInformation.birthSurname 0..1 string "Legal surname at birth." "Legal surname at birth."
 * personalInformation.birthSurname ^comment = "Applicable when Foetus is not Yes (personal information branch).\n"
 
 // Ex.3.2 | Excel row 10 | Current Surname
