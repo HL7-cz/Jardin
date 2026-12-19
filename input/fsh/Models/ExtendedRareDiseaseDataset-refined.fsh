@@ -3,7 +3,7 @@
 Logical: ExtendedRareDiseaseDatasetRevised
 Parent: CommonRareDiseaseDataset
 Id: ExtendedRareDiseaseDatasetRevised
-Title: "Revised extended dataset for rare disease registration"
+Title: "Revised extended dataset for rare disease EHR recording"
 Description: "Revised logical information model derived from the Extended DataSet worksheet."
 * ^status = #draft
 * ^experimental = false
